@@ -29,38 +29,42 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-sans: "Work Sans", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.16 0.012 250);
-  --foreground: oklch(0.95 0.008 90);
-  --card: oklch(0.2 0.014 250);
-  --card-foreground: oklch(0.95 0.008 90);
-  --popover: oklch(0.2 0.014 250);
-  --popover-foreground: oklch(0.95 0.008 90);
-  --primary: oklch(0.78 0.14 76);
-  --primary-foreground: oklch(0.18 0.02 70);
-  --secondary: oklch(0.26 0.016 250);
-  --secondary-foreground: oklch(0.95 0.008 90);
-  --muted: oklch(0.24 0.014 250);
-  --muted-foreground: oklch(0.7 0.012 250);
-  --accent: oklch(0.72 0.09 190);
-  --accent-foreground: oklch(0.18 0.02 70);
-  --destructive: oklch(0.6 0.22 27);
+  --radius: 0.25rem;
+  /* warm paper + ink, single signal accent */
+  --background: oklch(0.968 0.008 85);
+  --foreground: oklch(0.19 0.012 60);
+  --card: oklch(0.985 0.005 85);
+  --card-foreground: oklch(0.19 0.012 60);
+  --popover: oklch(0.985 0.005 85);
+  --popover-foreground: oklch(0.19 0.012 60);
+  --primary: oklch(0.19 0.012 60);
+  --primary-foreground: oklch(0.97 0.008 85);
+  --secondary: oklch(0.93 0.01 85);
+  --secondary-foreground: oklch(0.19 0.012 60);
+  --muted: oklch(0.93 0.01 85);
+  --muted-foreground: oklch(0.48 0.012 70);
+  --accent: oklch(0.55 0.19 28);
+  --accent-foreground: oklch(0.97 0.008 85);
+  --destructive: oklch(0.55 0.19 28);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.3 0.014 250);
-  --input: oklch(0.3 0.014 250);
-  --ring: oklch(0.78 0.14 76);
-  --gradient-warm: linear-gradient(135deg, oklch(0.78 0.14 76), oklch(0.72 0.09 190));
-  --shadow-elegant: 0 24px 60px -24px oklch(0 0 0 / 0.6);
+  --border: oklch(0.86 0.012 80);
+  --input: oklch(0.86 0.012 80);
+  --ring: oklch(0.55 0.19 28);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
@@ -75,26 +79,57 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
   }
 }
 
-@utility text-gradient {
-  background-image: var(--gradient-warm);
-  background-clip: text;
-  color: transparent;
+@utility grid-paper {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-border) 55%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-@utility surface-card {
-  background-color: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-elegant);
-}
-
-@utility eyebrow {
-  font-size: 0.75rem;
-  letter-spacing: 0.22em;
+@utility rule-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-muted-foreground);
+}
+
+@utility marquee-track {
+  display: inline-flex;
+  min-width: 100%;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 3rem;
+  padding-right: 3rem;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+@utility link-underline {
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.35s ease;
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
 }
